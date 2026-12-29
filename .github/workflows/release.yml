@@ -1,4 +1,4 @@
-name: Publish Rolsy 1.0.1
+name: Publish Rolsy 1.0.3
 on:
   push:
     branches: [main]
@@ -6,11 +6,11 @@ permissions:
   contents: write
 jobs:
   release:
-    if: github.event.before == '496885b2d76116adf732eaeb0b8160faa16ba380' && github.repository == 'semh63/Rolsy-APK'
+    if: github.event.before == '9a925905c18c59c5186e5ec01464ec2b381faf8f' && github.repository == 'semh63/Rolsy-APK'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Verify and publish the test APK
+      - name: Verify and publish the signed APK
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash
@@ -18,5 +18,5 @@ jobs:
           git clone --depth=1 "https://github.com/$GITHUB_REPOSITORY.git" source
           cd source
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-          echo "0b268f7f5906a7d4fe7b21f1891db86894fc32fb71b5929e575fb8908261a2e1  rolsy.apk" | sha256sum -c -
-          gh release create v1.0.1 rolsy.apk --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Rolsy 1.0.1 (Test)" --notes "Android 7.0 ve üzeri için debug sürümü." --prerelease
+          echo "472eba4eed14360c394e3ae0c092883f811fd3ea4ebbeebf59bb79bca12d9081  rolsy.apk" | sha256sum -c -
+          gh release create v1.0.3 rolsy.apk --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Rolsy 1.0.3 (Test)" --notes-file README.md --prerelease
